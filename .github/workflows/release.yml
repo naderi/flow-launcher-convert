@@ -1,0 +1,57 @@
+name: Release
+
+# Push a tag such as v1.0.1 (the version in src/plugin.json must match) to build the plugin
+# and attach Flow.Launcher.Plugin.Convert.zip to the GitHub release.
+# "Run workflow" (manual) only builds and keeps the ZIP as a build artifact.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Check version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $v = (Get-Content src/plugin.json -Raw | ConvertFrom-Json).Version
+          $tag = '${{ github.ref_name }}'.TrimStart('v')
+          if ($v -ne $tag) { throw "plugin.json has version $v, tag is $tag" }
+
+      - name: Build
+        run: dotnet build src/Convert.csproj -c Release
+
+      - name: Pack
+        shell: pwsh
+        run: |
+          $out = Get-ChildItem src/bin/Release -Directory | Select-Object -First 1
+          Compress-Archive -Path "$($out.FullName)/*" -DestinationPath Flow.Launcher.Plugin.Convert.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Flow.Launcher.Plugin.Convert
+          path: Flow.Launcher.Plugin.Convert.zip
+
+      - name: Publish release asset
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view '${{ github.ref_name }}' *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload '${{ github.ref_name }}' Flow.Launcher.Plugin.Convert.zip --clobber
+          } else {
+            gh release create '${{ github.ref_name }}' Flow.Launcher.Plugin.Convert.zip --title 'Convert ${{ github.ref_name }}' --generate-notes
+          }

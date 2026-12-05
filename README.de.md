@@ -17,7 +17,7 @@ Ein Plugin für [Flow Launcher](https://www.flowlauncher.com), das Einheiten und
 
 ## Download
 
-- **[Neueste Version](https://github.com/naderi/flow-launcher-convert/releases/latest)** – `Convert-<Version>.zip` herunterladen und in einen Ordner `Convert` im Ordner `UserData\Plugins` von Flow Launcher entpacken (Einstellungen → Info → *Einstellungsordner öffnen*), danach Flow Launcher neu starten.
+- **[Neueste Version](https://github.com/naderi/flow-launcher-convert/releases/latest)** – `Flow.Launcher.Plugin.Convert.zip` herunterladen und in einen Ordner `Convert` im Ordner `UserData\Plugins` von Flow Launcher entpacken (Einstellungen → Info → *Einstellungsordner öffnen*), danach Flow Launcher neu starten.
 - Oder aus dem Plugin Store von Flow Launcher installieren (`pm install Convert`), sobald es dort gelistet ist.
 
 ## Benutzung

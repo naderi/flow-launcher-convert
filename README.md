@@ -17,7 +17,7 @@ A plugin for [Flow Launcher](https://www.flowlauncher.com) that converts units a
 
 ## Download
 
-- **[Latest release](https://github.com/naderi/flow-launcher-convert/releases/latest)** – download `Convert-<version>.zip` and unpack it into a folder `Convert` inside Flow Launcher's `UserData\Plugins` folder (Settings → About → *Open settings folder*), then restart Flow Launcher.
+- **[Latest release](https://github.com/naderi/flow-launcher-convert/releases/latest)** – download `Flow.Launcher.Plugin.Convert.zip` and unpack it into a folder `Convert` inside Flow Launcher's `UserData\Plugins` folder (Settings → About → *Open settings folder*), then restart Flow Launcher.
 - Or install it from the Flow Launcher Plugin Store (`pm install Convert`) once it is listed there.
 
 ## Using it
