@@ -226,7 +226,7 @@ public class Main : IAsyncPlugin, IContextMenu, ISettingProvider
         {
             Margin = new Thickness(0, 16, 0, 0),
             Opacity = 0.7,
-            Text = "Convert 1.0.0 · " + Loc.T("Entwickler", "Developer") + ": Ali Naderi · https://digitalent.dev"
+            Text = "Convert 1.0.1 · " + Loc.T("Entwickler", "Developer") + ": Ali Naderi · https://digitalent.dev"
         });
         return new UserControl { Content = panel };
     }

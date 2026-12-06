@@ -4,7 +4,7 @@
   "Name": "Convert",
   "Description": "Convert units and currencies: 5 km in mi, 100 f c, 50 usd eur",
   "Author": "Ali Naderi",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Language": "csharp",
   "Website": "https://digitalent.dev",
   "IcoPath": "Images\\icon.png",

@@ -129,11 +129,21 @@ public static class Engine
 
         if (global)
         {
-            // "100 usd" without keyword: show the most common currencies (other units would be too noisy)
-            var cur = reg.Find(string.Concat(tokens)).FirstOrDefault(u => u.IsCurrency);
-            if (cur != null)
-                foreach (var t in reg.InCategory(cur.Category).Where(u => u != cur).Take(8))
-                    Add(res, val, cur, t);
+            // "100 usd" / "5 km" without keyword: show up to 8 other units of the category
+            var src = reg.Find(string.Concat(tokens));
+            if (src.Count > 0)
+            {
+                var f = src[0];
+                foreach (var t in reg.InCategory(f.Category).Where(u => u != f))
+                    Add(res, val, f, t);
+                if (!f.IsCurrency && val != 0)
+                {
+                    var sorted = res.Conversions.OrderBy(c => Magnitude(c.Output)).ToList();
+                    res.Conversions.Clear();
+                    res.Conversions.AddRange(sorted);
+                }
+                if (res.Conversions.Count > 8) res.Conversions.RemoveRange(8, res.Conversions.Count - 8);
+            }
             return res;
         }
 

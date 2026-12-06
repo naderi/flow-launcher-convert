@@ -32,7 +32,7 @@ A plugin for [Flow Launcher](https://www.flowlauncher.com) that converts units a
 | `cv 5 km` | 5 km in all other length units |
 | `cv km in mi` | no number means 1 |
 | `cv 1 kg + 2 lb in g` | sums and differences of different units of one category |
-| `5km in mi` | without keyword: *number unit* **in** *unit*, sums, and currencies only (`100 usd` lists the main currencies) |
+| `5km in mi` | without keyword: *number unit* **in** *unit*, sums, and a single unit (`5 km`, `100 usd`) lists up to 8 other units |
 
 - **Enter** copies the value; the context menu (**Shift+Enter**) also copies the value with unit or the whole expression
 - Separators: `in`, `to`, `nach`, `as`, `als`, `->`, `=`

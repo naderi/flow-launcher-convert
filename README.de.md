@@ -32,7 +32,7 @@ Ein Plugin für [Flow Launcher](https://www.flowlauncher.com), das Einheiten und
 | `cv 5 km` | 5 km in allen anderen Längeneinheiten |
 | `cv km in mi` | ohne Zahl gilt 1 |
 | `cv 1 kg + 2 lb in g` | Summen und Differenzen verschiedener Einheiten einer Kategorie |
-| `5km in mi` | ohne Aktionswort: *Zahl Einheit* **in** *Einheit*, Summen und nur bei Währungen auch `100 usd` (zeigt die wichtigsten Währungen) |
+| `5km in mi` | ohne Aktionswort: *Zahl Einheit* **in** *Einheit*, Summen, und eine einzelne Einheit (`5 km`, `100 usd`) zeigt bis zu 8 andere Einheiten |
 
 - **Enter** kopiert den Wert; das Kontextmenü (**Umschalt+Enter**) kopiert auch den Wert mit Einheit oder die ganze Rechnung
 - Trennwörter: `in`, `to`, `nach`, `as`, `als`, `->`, `=`
